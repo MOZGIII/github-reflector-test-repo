@@ -1,0 +1,20 @@
+name: fails once
+
+# Fails on its first attempt and passes on every later one: a run of it is what a re-run of
+# failed jobs is tried on, and shows by passing that the re-run happened.
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  flaky:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Fail on the first attempt
+        run: |
+          echo "attempt ${{ github.run_attempt }}"
+          test "${{ github.run_attempt }}" -gt 1

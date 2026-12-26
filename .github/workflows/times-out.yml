@@ -1,0 +1,18 @@
+name: times out
+
+# Runs for longer than it is allowed to: a run of it shows how GitHub concludes a run that
+# timed out.
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  slow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Take too long
+        run: sleep 300

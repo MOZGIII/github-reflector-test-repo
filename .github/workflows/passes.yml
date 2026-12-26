@@ -1,0 +1,17 @@
+name: passes
+
+# Passes: a run of it is one the reflector refuses to re-run.
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  fine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Pass
+        run: echo "attempt ${{ github.run_attempt }}"
