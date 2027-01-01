@@ -12,3 +12,5 @@ on every push and by hand.
 | `passes.yml`       | Passes.                                                  |
 
 Nothing here is meant to be fixed.
+
+The pull request from `view-test` and the first issue are there to be viewed.
